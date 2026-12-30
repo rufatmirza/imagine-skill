@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEO review · __TITLE__</title>
+<style>
+:root{color-scheme:light;--ink:#000;--panel:#fff;--bg:#f2f2f2;--pic:#fafafa;--fg:0,0,0}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f2f2f2;--panel:#1c1c1e;--bg:#000;--pic:#2a2a2c;--fg:255,255,255}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#f2f2f2;--panel:#1c1c1e;--bg:#000;--pic:#2a2a2c;--fg:255,255,255}}
+:root[data-theme=dark] .card,:root[data-theme=dark] .page{box-shadow:none}
+.theme{margin-left:auto;flex:none;height:32px;padding:0 12px;border-radius:999px;background:rgba(var(--fg),.06);font-size:13px;font-weight:600;color:rgba(var(--fg),.7)}
+.top .tally{margin-left:0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,system-ui,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:22px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+.app{display:flex;flex-direction:column;height:100%}
+/* top bar */
+.top{display:flex;align-items:center;gap:16px;padding:14px 24px;background:var(--panel);flex:none}
+.top .t{font-weight:700;font-size:15px;white-space:nowrap}
+.dots{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}
+.dot{flex:none;height:28px;min-width:28px;padding:0 8px;border-radius:999px;background:rgba(var(--fg),.06);font-size:12px;font-weight:600;color:rgba(var(--fg),.55)}
+.dot.cur{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
+.dot.Approve{background:#1f9d55;color:#fff}
+.dot.Changes{background:#e8a100;color:#fff}
+.dot.Reject{background:#d63a2f;color:#fff}
+.dot.Skip{background:rgba(var(--fg),.28);color:#fff}
+.dot.Later{background:#5b6ee1;color:#fff}
+.dot[data-nn="1"]{outline:2px dashed #e8a100;outline-offset:1px}
+.tally{display:flex;gap:6px;flex:none}
+.tally span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(var(--fg),.05)}
+.tally .a{color:#1f9d55}.tally .c{color:#b57d00}.tally .r{color:#d63a2f}
+/* card */
+.stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:20px 24px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;width:100%;max-width:1560px;background:var(--panel);border-radius:24px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.06)}
+.pic{background:var(--pic);display:flex;align-items:center;justify-content:center;padding:24px;min-height:0;cursor:zoom-in;position:relative}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;display:block}
+.pic .hint{position:absolute;right:16px;bottom:14px;font-size:12px;color:rgba(var(--fg),.4)}
+.side{display:flex;flex-direction:column;padding:28px 28px 22px;min-height:0;overflow-y:auto}
+.area{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg),.42)}
+.id{font-size:14px;font-weight:700;color:rgba(var(--fg),.42);margin-top:14px}
+h1{font-size:28px;line-height:32px;margin:4px 0 14px;letter-spacing:-.3px}
+.tldr{font-size:18px;line-height:26px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(var(--fg),.05)}
+.chip.hi{background:var(--ink);color:var(--panel)}
+.yn{font-size:19px;line-height:27px;margin:0 0 14px;padding:2px 0 2px 14px;border-left:3px solid #e8a100}
+.yn.y{border-left-color:#1f9d55}
+.chip.warn{background:#e8a100;color:#fff}
+.whyline::first-letter,.conf span::first-letter{text-transform:uppercase}
+.conf span{display:block}
+.whyline{font-size:20px;line-height:28px;margin:0 0 14px}
+.conf{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:21px;color:rgba(var(--fg),.62);margin:0 0 16px}
+.conf b{flex:none;font-size:13px;padding:4px 10px;border-radius:999px;color:#fff;background:#8a8a8a}
+.conf.High b{background:#1f9d55}.conf.Medium b{background:#e8a100}
+.clash{font-size:15px;line-height:21px;border-radius:14px;padding:10px 12px;margin-bottom:14px;background:rgba(232,161,0,.12)}
+.note-box{font-size:14px;line-height:20px;color:rgba(var(--fg),.62);background:rgba(var(--fg),.04);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.note-box b{color:var(--ink)}
+.more{font-size:14px;color:rgba(var(--fg),.55);margin:2px 0 0}
+.more:hover{color:var(--ink)}
+.grow{flex:1;min-height:16px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk{height:48px;border-radius:999px;font-size:15px;font-weight:600;background:rgba(var(--fg),.05);display:flex;align-items:center;justify-content:center;gap:8px}
+.pk kbd{font:inherit;font-size:11px;font-weight:600;opacity:.45;border-radius:6px;padding:1px 5px;background:rgba(var(--fg),.07)}
+.pk.approve{grid-column:1 / -1;height:60px;font-size:18px;background:var(--ink);color:var(--panel)}
+.pk.approve kbd{background:rgba(128,128,128,.3);opacity:.7}
+.pk:hover{filter:brightness(.95)}
+.pk.on.approve{background:#1f9d55;color:#fff}
+.pk.on.changes{background:#e8a100;color:#fff}
+.pk.on.reject{background:#d63a2f;color:#fff}
+.pk.on.skip{background:rgba(var(--fg),.28);color:#fff}
+.pk.on.later{background:#5b6ee1;color:#fff}
+.needhint{display:none;font-size:13px;color:#b57d00;margin:-4px 0 8px}
+.needhint.show{display:block}
+/* A choice between looks: Approve splits into one button per look, recommended first */
+.lookpicks{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin-bottom:8px}
+.pk.lk{height:auto;min-height:76px;padding:10px 8px;border-radius:18px;flex-direction:column;gap:3px;background:rgba(var(--fg),.08);text-align:center;position:relative}
+.pk.lk i{font-style:normal;font-size:11px;font-weight:600;opacity:.6}
+.pk.lk b{font-size:24px;line-height:26px}
+.pk.lk span{font-size:12px;line-height:15px;font-weight:500;opacity:.72}
+.pk.lk em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.pk.lk kbd{position:absolute;top:6px;right:8px}
+.pk.lk.rec{background:var(--ink);color:var(--panel)}
+.pk.lk.rec kbd{background:rgba(128,128,128,.3);opacity:.7}
+.pk.lk.on{background:#1f9d55;color:#fff}
+textarea{width:100%;font:inherit;font-size:15px;line-height:21px;border:0;border-radius:14px;background:rgba(var(--fg),.05);padding:12px 14px;resize:vertical;min-height:72px;margin-top:10px;display:none}
+textarea.show{display:block}
+textarea:focus{outline:2px solid #e8a100}
+.save{display:none;margin-top:8px;height:44px;border-radius:999px;background:#e8a100;color:#fff;font-weight:600;width:100%}
+.save.show{display:block}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:rgba(var(--fg),.5)}
+.nav button{height:36px;padding:0 14px;border-radius:999px;background:rgba(var(--fg),.05);font-size:14px;font-weight:500;color:var(--ink)}
+.saved{font-size:13px;color:#1f9d55;opacity:0;transition:opacity .2s}
+.saved.on{opacity:1}
+/* start and end */
+.page{width:100%;max-width:1100px;background:var(--panel);border-radius:24px;padding:40px 44px;overflow-y:auto;box-shadow:0 2px 24px rgba(0,0,0,.06)}
+.page h2{font-size:40px;line-height:44px;margin:0 0 6px;letter-spacing:-.5px}
+.page .sub{color:rgba(var(--fg),.5);font-size:17px;margin:0 0 24px}
+.page ol{margin:0 0 24px;padding-left:22px;font-size:16px;line-height:26px}
+.page img{width:100%;border-radius:14px;background:var(--pic)}
+.go{height:56px;padding:0 32px;border-radius:999px;background:var(--ink);color:var(--panel);font-size:18px;font-weight:600;margin:6px 0 28px}
+.big{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 26px}
+.big div{background:rgba(var(--fg),.04);border-radius:18px;padding:16px}
+.big b{display:block;font-size:40px;line-height:44px}
+.big span{font-size:14px;color:rgba(var(--fg),.55)}
+.list{display:grid;gap:6px}
+.list button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:14px;background:rgba(var(--fg),.03);font-size:15px}
+.list .tag{flex:none;width:118px;font-size:13px;font-weight:600}
+.list .tag.Approve{color:#1f9d55}.list .tag.Changes{color:#b57d00}.list .tag.Reject{color:#d63a2f}.list .tag.Skip,.list .tag.Open{color:rgba(var(--fg),.4)}.list .tag.Later{color:#5b6ee1}
+.list i{font-style:normal;color:rgba(var(--fg),.5)}
+/* zoom */
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:24px;z-index:9;cursor:zoom-out}
+.zoom.on{display:flex}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+@media (max-width:980px){
+  .stage{padding:12px}
+  .card{grid-template-columns:1fr;grid-template-rows:auto auto;overflow-y:auto}
+  .pic{padding:14px}
+  .side{padding:20px 20px 18px;overflow:visible}
+  h1{font-size:24px;line-height:28px}
+  .tldr{font-size:16px;line-height:23px}
+  .yn{font-size:17px;line-height:24px}
+  .whyline{font-size:17px;line-height:24px}
+  .tally{display:none}
+  .page{padding:26px 22px}
+  .big{grid-template-columns:repeat(3,1fr)}
+}
+</style></head>
+<body>
+<div class="app">
+  <div class="top"><div class="t">CEO review</div><div class="dots" id="dots"></div><div class="tally" id="tally"></div><button class="theme" id="theme" title="Theme: Auto, Light, Dark (key T)"></button></div>
+  <div class="stage" id="stage"></div>
+</div>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+/*@DATA*/
+const NAMES = { Approve: "Accept", Changes: "Change", Reject: "Reject", Skip: "Skip", Later: "Later" };
+const NOTE = { Changes: "What should change?", Later: "When? A month, or leave it empty" };
+let picks = {};   // id -> {v: Approve|Changes|Reject|Skip|Later, note}
+let at = -1;      // -1 start, CARDS.length end
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Theme: Auto follows the system, Light and Dark stay until changed (saved in this browser)
+const THEMES = ["auto", "light", "dark"];
+function setTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  localStorage.setItem("ceo-theme", t);
+  $("#theme").textContent = { auto: "◐ Auto", light: "☀ Light", dark: "☾ Dark" }[t];
+}
+setTheme(localStorage.getItem("ceo-theme") || "auto");
+$("#theme").onclick = () => setTheme(THEMES[(THEMES.indexOf(localStorage.getItem("ceo-theme") || "auto") + 1) % 3]);
+
+async function load() {
+  try { const r = await fetch("api/picks"); if (r.ok) picks = await r.json(); }
+  catch (e) { picks = JSON.parse(localStorage.getItem("ceo-picks") || "{}"); }
+  const h = location.hash.slice(1);
+  const i = CARDS.findIndex((c) => c.id === h);
+  at = h === "end" ? CARDS.length : i >= 0 ? i : -1;
+  draw();
+}
+async function save(id) {
+  localStorage.setItem("ceo-picks", JSON.stringify(picks));
+  try {
+    const r = await fetch("api/pick", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, pick: picks[id] || null }) });
+    if (r.ok) { const s = $(".saved"); if (s) { s.classList.add("on"); setTimeout(() => s.classList.remove("on"), 1200); } }
+  } catch (e) {}
+}
+function go(i) { at = Math.max(-1, Math.min(CARDS.length, i)); history.replaceState(null, "", "#" + (at < 0 ? "" : at >= CARDS.length ? "end" : CARDS[at].id)); draw(); }
+function counts() {
+  const n = { Approve: 0, Changes: 0, Reject: 0, Skip: 0, Later: 0, NoNote: 0 };
+  CARDS.forEach((c) => { const p = picks[c.id]; if (p && p.v in n) { n[p.v]++; if (p.v === "Changes" && !(p.note || "").trim()) n.NoNote++; } });
+  n.Open = CARDS.length - n.Approve - n.Changes - n.Reject - n.Skip - n.Later;
+  return n;
+}
+function drawTop() {
+  $("#dots").innerHTML = `<button class="dot ${at < 0 ? "cur" : ""}" data-go="-1">Start</button>` +
+    CARDS.map((c, i) => `<button class="dot ${(picks[c.id] || {}).v || ""} ${i === at ? "cur" : ""}" data-go="${i}" data-nn="${(picks[c.id] || {}).v === "Changes" && !((picks[c.id] || {}).note || "").trim() ? 1 : ""}" title="${esc(c.id + " " + c.title)}">${i + 1}</button>`).join("") +
+    `<button class="dot ${at >= CARDS.length ? "cur" : ""}" data-go="${CARDS.length}">Done</button>`;
+  const n = counts();
+  $("#tally").innerHTML = `<span class="a">${n.Approve} accepted</span><span class="c">${n.Changes} to change</span><span class="r">${n.Reject} rejected</span>${n.Later ? `<span style="color:#5b6ee1">${n.Later} later</span>` : ""}<span>${n.Open} open</span>`;
+  const cur = $(".dot.cur"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
+function startPage() {
+  return `<div class="page"><h2>${CARDS.length} decisions on __TITLE__</h2><p class="sub">One card each, picture first. Keys: 1 Accept, 2 Reject, 3 Skip, 4 Change, arrows to move.</p>
+    <button class="go" data-go="0">Start with card 1</button>
+    ${SUMMARY.length ? `<ol>${SUMMARY.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+    ${CHART ? `<img src="${CHART}" alt="Value against effort" data-zoom="${CHART}">` : ""}</div>`;
+}
+function endPage() {
+  const n = counts();
+  return `<div class="page"><h2>${n.Open ? `${n.Open} still open` : n.NoNote ? `${n.NoNote} need a comment` : "All decided"}</h2><p class="sub">${n.Open ? "Tap a row to go back to it." : "Saved. Tell Claude in the chat that you are done."}</p>
+    <div class="big"><div><b>${n.Approve}</b><span>Accepted</span></div><div><b>${n.Changes}</b><span>To change</span></div><div><b>${n.Reject}</b><span>Rejected</span></div><div><b>${n.Skip}</b><span>Skipped</span></div><div><b>${n.Open}</b><span>Open</span></div></div>
+    ${n.NoNote ? `<p class="sub" style="color:#b57d00">${n.NoNote} with no comment yet: say what should change (dashed dots).</p>` : ""}
+    <div class="list">${CARDS.map((c, i) => { const p = picks[c.id]; const v = p ? p.v : "Open";
+      return `<button data-go="${i}"><span class="tag ${v}">${esc(v === "Changes" ? "To change" : v === "Approve" ? "Accepted" : v)}</span><span><b>${c.id}</b> ${esc(c.title)}${p && p.look ? ` <i>· look ${esc(p.look)}</i>` : ""}${p && p.note ? ` <i>· ${esc(p.note)}</i>` : ""}</span></button>`; }).join("")}</div></div>`;
+}
+function cardPage(c) {
+  const p = picks[c.id] || {};
+  const btn = (k, cls, key) => `<button class="pk ${cls} ${p.v === k ? "on" : ""}" data-pick="${k}">${NAMES[k]}<kbd>${key}</kbd></button>`;
+  return `<div class="card">
+    <div class="pic" ${c.img ? `data-zoom="${c.img}"` : ""}>${c.img ? `<img src="${c.img}" alt="${esc(c.id)}"><span class="hint">Click to enlarge</span>` : "No picture"}</div>
+    <div class="side">
+      <div class="area">${esc(c.area)} · ${at + 1} of ${CARDS.length}</div>
+      ${c.question ? `
+      <h1>${esc(c.question)}</h1>
+      ${c.why_line ? `<p class="whyline">${esc(c.why_line)}</p>` : `
+      <p class="yn y"><b>Yes:</b> ${esc(c.yes)}</p>
+      <p class="yn n"><b>No:</b> ${esc(c.no)}</p>`}
+      ${c.conf_level ? `<p class="conf ${c.conf_level}"><b>${c.conf_level} confidence</b><span>${esc(c.conf_reason)}</span></p>` : ""}
+      ${c.clashes ? `<div class="clash"><b>Clashes:</b> ${esc(c.clashes)}</div>` : ""}
+      <div class="chips"><span class="chip ${/^nothing/i.test(c.your_part) ? "" : "hi"}">Your part: ${esc(c.your_part || "nothing")}</span>${c.moves_date ? `<span class="chip warn">${esc(c.moves_date)}</span>` : ""}${[["default", "Default"], ["reached_from", "Opens from"], ["remote_switch", "Remote switch"], ["approved_by", "Approved by"]].map(([k, l]) => c[k] ? `<span class="chip">${l}: ${esc(c[k])}</span>` : "").join("")}</div>` : `
+      <div class="id">${c.id}</div>
+      <h1>${esc(c.title)}</h1>
+      <p class="tldr">${esc(c.tldr)}</p>
+      <div class="chips"><span class="chip">Effort ${esc(c.effort)}</span><span class="chip">Risk ${esc(c.risk)}</span>${c.needs ? `<span class="chip hi">Needs ${esc(c.needs)}</span>` : ""}</div>
+      ${c.changes ? `<div class="note-box"><b>Changes others.</b> ${esc(c.changes)}</div>` : ""}
+      ${c.why ? `<div class="note-box"><b>Why.</b> ${esc(c.why)}</div>` : ""}`}
+      <a class="more" href="${c.file}" target="_blank">Full proposal</a>
+      <div class="grow"></div>
+      ${(c.looks || []).length ? `<div class="lookpicks" style="--n:${c.looks.length}">${c.looks.map((l, i) =>
+        `<button class="pk lk ${i === 0 ? "rec" : ""} ${p.v === "Approve" && p.look === l.k ? "on" : ""}" data-look="${l.k}" title="Key ${l.k}"><i>Accept</i><b>${l.k}</b><span>${esc(l.label)}</span>${i === 0 ? "<em>recommended</em>" : ""}</button>`).join("")}</div>
+      <div class="picks">${btn("Reject", "reject", 2)}${btn("Skip", "skip", 3)}${btn("Changes", "changes", 4)}</div>` :
+      `<div class="picks">${btn("Approve", "approve", 1)}${btn("Reject", "reject", 2)}${btn("Skip", "skip", 3)}${btn("Changes", "changes", 4)}</div>`}
+      <textarea id="note" placeholder="${NOTE[p.v] || NOTE.Changes}" class="${p.v in NOTE ? "show" : ""}">${esc(p.note || "")}</textarea>
+      <p class="needhint" id="needhint">Say what should change, or pick another button.</p>
+      <button class="save ${p.v in NOTE ? "show" : ""}" id="saveNote">Save and next</button>
+      <div class="nav"><button data-go="${at - 1}">Back</button><span class="saved">Saved</span><button data-go="${at + 1}">${at + 1 === CARDS.length ? "Finish" : "Next"}</button></div>
+    </div></div>`;
+}
+function draw() {
+  drawTop();
+  $("#stage").innerHTML = at < 0 ? startPage() : at >= CARDS.length ? endPage() : cardPage(CARDS[at]);
+}
+function pick(v, look) {
+  const c = CARDS[at]; if (!c) return;
+  if (v === "Approve" && (c.looks || []).length && !look) look = c.looks[0].k;  // key 1 on a looks card = the recommended look
+  if (v in NOTE) {
+    picks[c.id] = { v, note: (picks[c.id] || {}).note || "" };
+    draw(); save(c.id); $("#note").focus(); return;
+  }
+  picks[c.id] = look ? { v, look } : { v }; save(c.id); draw();
+  setTimeout(() => go(at + 1), 260);
+}
+document.addEventListener("click", (e) => {
+  const z = e.target.closest("[data-zoom]"); if (z) { $("#zoom img").src = z.dataset.zoom; $("#zoom").classList.add("on"); return; }
+  if (e.target.closest("#zoom")) { $("#zoom").classList.remove("on"); return; }
+  const g = e.target.closest("[data-go]"); if (g) return go(+g.dataset.go);
+  const lk = e.target.closest("[data-look]"); if (lk) return pick("Approve", lk.dataset.look);
+  const k = e.target.closest("[data-pick]"); if (k) return pick(k.dataset.pick);
+  if (e.target.closest("#saveNote")) {
+    const c = CARDS[at]; const v = (picks[c.id] || {}).v in NOTE ? picks[c.id].v : "Changes"; const note = $("#note").value.trim();
+    if (v === "Changes" && !note) { $("#needhint").classList.add("show"); $("#note").focus(); return; }  // a Changes pick needs its note
+    picks[c.id] = { v, note }; save(c.id); go(at + 1);
+  }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "note") { const c = CARDS[at]; picks[c.id] = { v: (picks[c.id] || {}).v in NOTE ? picks[c.id].v : "Changes", note: e.target.value }; } });
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA") { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("#saveNote").click(); if (e.key === "Escape") e.target.blur(); return; }
+  if (e.key === "t" || e.key === "T") { $("#theme").click(); return; }
+  if (e.key === "Escape") return $("#zoom").classList.remove("on");
+  if (e.key === "ArrowRight") return go(at + 1);
+  if (e.key === "ArrowLeft") return go(at - 1);
+  const cl = at >= 0 && at < CARDS.length ? CARDS[at].looks || [] : [];
+  const lkey = cl.find((l) => l.k === e.key.toUpperCase() && e.key.length === 1 && !e.metaKey && !e.ctrlKey);
+  if (lkey) { e.preventDefault(); return pick("Approve", lkey.k); }
+  const m = { 1: "Approve", 2: "Reject", 3: "Skip", 4: "Changes" }[e.key];
+  if (m && at >= 0 && at < CARDS.length) { e.preventDefault(); pick(m); }
+});
+load();
+</script>
+</body></html>
